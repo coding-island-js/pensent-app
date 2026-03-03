@@ -1,0 +1,259 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PenSent â€” Handwritten. Delivered. Remembered.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy: #0d1b2a; --navy-mid: #162032; --navy-light: #1e2f45;
+      --cream: #f5f0e8; --cream-dim: #e8e0d0;
+      --gold: #c9a96e; --gold-light: #e0c48a;
+      --text: #f5f0e8; --text-muted: #9aacbd;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--navy); color: var(--text); font-family: 'Inter', sans-serif; font-weight: 300; line-height: 1.7; }
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.25rem 2.5rem;
+      background: rgba(13,27,42,0.92); backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(201,169,110,0.15);
+    }
+    .logo { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--gold); text-decoration: none; letter-spacing: 0.04em; }
+    nav a.nav-cta {
+      border: 1px solid var(--gold); color: var(--gold);
+      padding: 0.5rem 1.25rem; border-radius: 4px; text-decoration: none;
+      font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase;
+      transition: background 0.2s, color 0.2s;
+    }
+    nav a.nav-cta:hover { background: var(--gold); color: var(--navy); }
+    .hero {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      text-align: center; padding: 7rem 1.5rem 5rem; position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 60% 40%, rgba(201,169,110,0.07) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .hero-eyebrow { font-size: 0.78rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem; }
+    .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.8rem,6vw,5rem); line-height: 1.15; color: var(--cream); max-width: 700px; margin: 0 auto 1rem; }
+    .hero h1 em { font-style: italic; color: var(--gold-light); }
+    .hero-tagline { font-size: 1.15rem; color: var(--text-muted); max-width: 480px; margin: 0 auto 2.5rem; }
+    .btn-primary {
+      display: inline-block; background: var(--gold); color: var(--navy);
+      padding: 0.9rem 2.2rem; border-radius: 4px; font-weight: 500;
+      font-size: 0.95rem; letter-spacing: 0.06em; text-decoration: none;
+      text-transform: uppercase; transition: background 0.2s, transform 0.15s;
+    }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+    .hero-sub { display: block; margin-top: 1rem; font-size: 0.82rem; color: var(--text-muted); }
+    section { padding: 6rem 1.5rem; }
+    .container { max-width: 1000px; margin: 0 auto; }
+    .section-label { font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.75rem; display: block; }
+    .section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem,3.5vw,2.8rem); color: var(--cream); line-height: 1.2; margin-bottom: 1rem; }
+    .section-sub { color: var(--text-muted); max-width: 520px; font-size: 1rem; }
+    .for-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap: 1.5rem; margin-top: 3rem; }
+    .for-card { background: var(--navy-mid); border: 1px solid rgba(201,169,110,0.15); border-radius: 8px; padding: 2rem; transition: border-color 0.25s, transform 0.2s; }
+    .for-card:hover { border-color: rgba(201,169,110,0.4); transform: translateY(-3px); }
+    .for-icon { font-size: 2rem; margin-bottom: 1rem; }
+    .for-card h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--cream); margin-bottom: 0.5rem; }
+    .for-card p { font-size: 0.92rem; color: var(--text-muted); line-height: 1.65; }
+    .how-section { background: var(--navy-mid); }
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap: 2rem; margin-top: 3rem; }
+    .step { text-align: center; padding: 1.5rem; }
+    .step-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--gold);
+      font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--gold); margin-bottom: 1.25rem;
+    }
+    .step h3 { font-family: 'Playfair Display', serif; font-size: 1.15rem; color: var(--cream); margin-bottom: 0.5rem; }
+    .step p { font-size: 0.9rem; color: var(--text-muted); }
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap: 1.5rem; margin-top: 3rem; }
+    .pricing-card { background: var(--navy-mid); border: 1px solid rgba(201,169,110,0.15); border-radius: 8px; padding: 2.25rem; position: relative; transition: border-color 0.25s; }
+    .pricing-card.featured { border-color: var(--gold); }
+    .featured-badge {
+      position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+      background: var(--gold); color: var(--navy); font-size: 0.7rem; font-weight: 500;
+      letter-spacing: 0.12em; text-transform: uppercase; padding: 0.25rem 0.85rem; border-radius: 20px; white-space: nowrap;
+    }
+    .pricing-card h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--cream); margin-bottom: 0.5rem; }
+    .price { font-size: 2.4rem; font-family: 'Playfair Display', serif; color: var(--gold-light); line-height: 1; margin: 1rem 0 0.25rem; }
+    .price span { font-size: 1rem; color: var(--text-muted); font-family: 'Inter', sans-serif; }
+    .price-desc { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem; }
+    .price-features { list-style: none; font-size: 0.9rem; color: var(--text-muted); }
+    .price-features li { padding: 0.35rem 0; display: flex; align-items: flex-start; gap: 0.5rem; }
+    .price-features li::before { content: 'x'; color: var(--gold); font-size: 0.65rem; margin-top: 0.35rem; flex-shrink: 0; }
+    .waitlist-section { background: var(--navy-light); text-align: center; }
+    .waitlist-section .section-sub { margin: 0 auto 2.5rem; }
+    .waitlist-form { display: flex; flex-direction: column; gap: 1rem; max-width: 480px; margin: 0 auto; }
+    .waitlist-form input, .waitlist-form select {
+      background: var(--navy-mid); border: 1px solid rgba(201,169,110,0.25); border-radius: 4px;
+      padding: 0.9rem 1.1rem; color: var(--cream); font-family: 'Inter', sans-serif;
+      font-size: 0.95rem; outline: none; transition: border-color 0.2s; width: 100%;
+    }
+    .waitlist-form input::placeholder { color: var(--text-muted); }
+    .waitlist-form input:focus, .waitlist-form select:focus { border-color: var(--gold); }
+    .waitlist-form select option { background: var(--navy-mid); }
+    .btn-submit {
+      background: var(--gold); color: var(--navy); border: none; padding: 0.95rem;
+      border-radius: 4px; font-weight: 500; font-size: 0.95rem; letter-spacing: 0.06em;
+      text-transform: uppercase; cursor: pointer; transition: background 0.2s; width: 100%;
+    }
+    .btn-submit:hover { background: var(--gold-light); }
+    .form-note { font-size: 0.78rem; color: var(--text-muted); margin-top: 0.5rem; }
+    #success-msg { display: none; margin-top: 1.5rem; color: var(--gold-light); font-family: 'Playfair Display', serif; font-size: 1.1rem; }
+    footer { background: #09121d; text-align: center; padding: 2.5rem 1.5rem; font-size: 0.82rem; color: var(--text-muted); border-top: 1px solid rgba(201,169,110,0.1); }
+    footer .logo-foot { font-family: 'Playfair Display', serif; color: var(--gold); font-size: 1.1rem; display: block; margin-bottom: 0.5rem; }
+    @media (max-width: 600px) { nav { padding: 1rem 1.25rem; } .hero { padding: 6rem 1.25rem 4rem; } section { padding: 4rem 1.25rem; } }
+  </style>
+</head>
+<body>
+  <nav>
+    <a class="logo" href="#">PenSent</a>
+    <a class="nav-cta" href="#waitlist">Join Waitlist</a>
+  </nav>
+
+  <section class="hero">
+    <div>
+      <p class="hero-eyebrow">Real ink. Real impact.</p>
+      <h1>Handwritten letters,<br /><em>sent for you.</em></h1>
+      <p class="hero-tagline">Handwritten. Delivered. Remembered.</p>
+      <a class="btn-primary" href="#waitlist">Join the Waitlist</a>
+      <span class="hero-sub">Starting at $9 per letter &nbsp;&middot;&nbsp; No subscription required</span>
+    </div>
+  </section>
+
+  <section id="for">
+    <div class="container">
+      <span class="section-label">Who It&apos;s For</span>
+      <h2 class="section-title">Some connections deserve<br />more than a notification.</h2>
+      <p class="section-sub">PenSent is built for anyone who values relationships enough to do something different.</p>
+      <div class="for-grid">
+        <div class="for-card">
+          <div class="for-icon">&#127970;</div>
+          <h3>Businesses</h3>
+          <p>Thank your best clients, re-engage lapsed customers, or make your brand unforgettable at key moments. A handwritten letter stands out in every inbox.</p>
+        </div>
+        <div class="for-card">
+          <div class="for-icon">&#128227;</div>
+          <h3>Advocates &amp; Nonprofits</h3>
+          <p>Thank donors, rally supporters, and build loyalty that no email campaign can match. Personal touch drives action at scale.</p>
+        </div>
+        <div class="for-card">
+          <div class="for-icon">&#128140;</div>
+          <h3>Personal</h3>
+          <p>Birthdays, condolences, proposals, or just because. Write it once, and we&apos;ll make sure it arrives in real ink on real paper.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="how-section" id="how">
+    <div class="container">
+      <span class="section-label">How It Works</span>
+      <h2 class="section-title">Three steps.<br />One lasting impression.</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h3>You Write It</h3>
+          <p>Paste your message in our simple form â€” or tell us the occasion and we&apos;ll draft something for you.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h3>We Put Pen to Paper</h3>
+          <p>Our team writes your letter by hand, on quality stationery, sealed and addressed exactly as you&apos;d want it.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h3>It Gets Delivered</h3>
+          <p>We mail it directly to your recipient. You&apos;ll get confirmation when it ships â€” then let the letter do the work.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="container">
+      <span class="section-label">Pricing</span>
+      <h2 class="section-title">Simple pricing.<br />No surprises.</h2>
+      <p class="section-sub">Pay per letter or save with bundles. No subscription required.</p>
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <h3>Single Letter</h3>
+          <div class="price">$9 <span>/ letter</span></div>
+          <p class="price-desc">Perfect for one-off moments.</p>
+          <ul class="price-features">
+            <li>Handwritten on premium stationery</li>
+            <li>First-class postage included</li>
+            <li>Ships within 2 business days</li>
+            <li>Delivery confirmation</li>
+          </ul>
+        </div>
+        <div class="pricing-card featured">
+          <div class="featured-badge">Most Popular</div>
+          <h3>Bundle of 10</h3>
+          <div class="price">$79 <span>/ 10 letters</span></div>
+          <p class="price-desc">$7.90 per letter â€” save 12%.</p>
+          <ul class="price-features">
+            <li>Everything in Single</li>
+            <li>Use over any timeframe</li>
+            <li>Priority processing</li>
+            <li>Dedicated support</li>
+          </ul>
+        </div>
+        <div class="pricing-card">
+          <h3>Business Plan</h3>
+          <div class="price">$199 <span>/ mo</span></div>
+          <p class="price-desc">30 letters monthly, rolling credits.</p>
+          <ul class="price-features">
+            <li>Everything in Bundle</li>
+            <li>Custom branded stationery</li>
+            <li>Bulk upload via CSV</li>
+            <li>Account manager</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="waitlist-section" id="waitlist">
+    <div class="container">
+      <span class="section-label">Early Access</span>
+      <h2 class="section-title">Be first in line.</h2>
+      <p class="section-sub">We&apos;re launching soon. Join the waitlist and get 20% off your first order.</p>
+      <form class="waitlist-form" id="waitlist-form">
+        <input type="text" placeholder="Your name" required />
+        <input type="email" placeholder="Your email" required />
+        <select>
+          <option value="" disabled selected>I&apos;m signing up as&hellip;</option>
+          <option value="business">A business</option>
+          <option value="nonprofit">An advocate / nonprofit</option>
+          <option value="personal">Personal use</option>
+        </select>
+        <button type="submit" class="btn-submit">Reserve My Spot</button>
+        <p class="form-note">No spam. No credit card. Just early access.</p>
+      </form>
+      <p id="success-msg">You&apos;re on the list. Watch your inbox.</p>
+    </div>
+  </section>
+
+  <footer>
+    <span class="logo-foot">PenSent</span>
+    <p>Handwritten. Delivered. Remembered.</p>
+    <p style="margin-top:0.5rem;">&copy; 2026 PenSent. All rights reserved.</p>
+  </footer>
+
+  <script>
+    document.getElementById('waitlist-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      this.style.display = 'none';
+      document.getElementById('success-msg').style.display = 'block';
+    });
+  </script>
+</body>
+</html>
